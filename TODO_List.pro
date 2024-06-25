@@ -1,0 +1,47 @@
+QT       += core gui
+
+greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
+
+CONFIG += c++17
+
+# You can make your code fail to compile if it uses deprecated APIs.
+# In order to do so, uncomment the following line.
+#DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
+
+SOURCES += \
+    account.cpp \
+    costume_list.cpp \
+    function.cpp \
+    linklist.cpp \
+    main.cpp \
+    main_window.cpp \
+    planned_window.cpp \
+    sign_in_window.cpp \
+    sign_up_window.cpp \
+    task_data.cpp \
+    task_window.cpp
+
+HEADERS += \
+    account.h \
+    costume_list.h \
+    function.h \
+    linklist.h \
+    main_window.h \
+    planned_window.h \
+    sign_in_window.h \
+    sign_up_window.h \
+    task_data.h \
+    task_window.h
+
+FORMS += \
+    costume_list.ui \
+    main_window.ui \
+    planned_window.ui \
+    sign_in_window.ui \
+    sign_up_window.ui \
+    task_window.ui
+
+# Default rules for deployment.
+qnx: target.path = /tmp/$${TARGET}/bin
+else: unix:!android: target.path = /opt/$${TARGET}/bin
+!isEmpty(target.path): INSTALLS += target

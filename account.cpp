@@ -1,0 +1,128 @@
+#include "account.h"
+#include "task_data.h"
+
+account::account() {}
+
+void account::set_name(string a){
+    name = a;
+}
+string account::get_name(){
+    return name;
+}
+
+void account::set_number(int a){
+    number = a;
+}
+int account::get_number(){
+    return number;
+}
+
+void account::set_username(string a){
+    username = a;
+}
+string account::get_username(){
+    return username;
+}
+
+void account::set_password(string a){
+    password = a;
+}
+string account::get_password(){
+    return password;
+}
+
+bool account::check_account_for_sign_in(){
+    ifstream myfile("user.csv", ios::out | ios::app);
+    if (myfile.is_open()){
+        string line;
+        while (getline(myfile , line , ',')){
+            if (line == this->username){
+                getline(myfile , line , ',');
+                if(line == this->password){
+                    getline(myfile , line , ',');
+                    this->name = line;
+                    myfile >> this->number;
+                    myfile.close();
+                    return true;
+                }
+                else{
+                    getline(myfile , line);
+                }
+            }
+            else {
+                getline(myfile , line);
+            }
+        }
+        myfile.close();
+        return false;
+    }
+    else {
+        cout << "can`t open file for check account to sign in" << endl;
+        return false;
+    }
+}
+
+bool account::check_account_for_sign_up(){
+    ifstream myfile("user.csv", ios::out | ios::app);
+    if (myfile.is_open()){
+        string line;
+        while (getline (myfile , line , ',')){
+            if (line == this->username){
+                return false;
+            }
+            else {
+                getline (myfile , line);
+            }
+        }
+        myfile.close();
+        return true;
+    }
+    else {
+        cout << "can`t open file for check account to sign in" << endl;
+        return false;
+    }
+}
+
+void account::create_account(){
+    ofstream myfile("user.csv", ios::out | ios::app);
+    if(myfile.is_open()){
+        myfile << this->username << ','
+               << this->password << ','
+               << this->name << ','
+               << this->number << endl;
+        myfile.close();
+    }
+    else{
+        cout << "can`t create account" << endl;
+    }
+}
+
+// account::masterlinklist(task_linklist& list){
+//    ifstream myfile("user.csv", ios::out | ios::app);
+//    if (myfile.is_open()){
+//        string line;
+//        task_data data;
+//        while(getline (myfile , line , ',')){
+//            if (line == this->name){
+//                getline(myfile , line , ',');
+//                data.type = line;
+//
+//                getline(myfile , line , ',');
+//                data.color = line;
+//
+//                getline(myfile , line , ',');
+//                data.task = line;
+//
+//                myfile >> data.status;
+//
+//                list << data;
+//            }
+//            else {
+//                getline(myfile , line);
+//            }
+//        }
+//    }
+//    else {
+//        cout << "can`t open file for make a linklist" << endl;
+//    }
+//}

@@ -1,0 +1,47 @@
+#include "main_window.h"
+#include "ui_main_window.h"
+#include "task_window.h"
+#include "costume_list.h"
+#include <QString>
+
+main_window::main_window(account& switch_account , QWidget *parent)
+    : QDialog(parent)
+    , ui(new Ui::main_window)
+    , master(switch_account)
+{
+    ui->setupUi(this);
+    this->setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
+    ui->name->setText(QString::fromStdString(master.get_name()));
+    //master.masterlinklist(list);
+}
+
+main_window::~main_window()
+{
+    delete ui;
+}
+
+void main_window::on_exit_clicked()
+{
+    this->close();
+}
+
+
+void main_window::on_task_clicked()
+{
+    task_window* window = new task_window(master);
+    window->show();
+}
+
+
+void main_window::on_costume_list_clicked()
+{
+    costume_list* window = new costume_list(master);
+    window->show();
+}
+
+
+void main_window::on_planned_clicked()
+{
+
+}
+
