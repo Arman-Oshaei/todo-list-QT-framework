@@ -1,8 +1,10 @@
 #ifndef LINKLIST_H
 #define LINKLIST_H
 
+
 #include <string>
 #include "task_data.h"
+#include <vector>
 using namespace std;
 template<class T>
 class node{
@@ -19,13 +21,85 @@ class linklist
     int size;
 public:
     linklist<T>();
+    //linklist<T>(linklist<T>&);
     ~linklist<T>();
 
+    int get_size();
+
     void push_back(T);
-    linklist<T>& operator << (T);
+    void operator << (T);
+
+    T& operator [] (int);
+
 };
 
-//class task_linklist:public linklist<task_data>{
-//};
+
+#define temp template<class T>
+
+temp
+node<T>::node(T a){
+    data = a;
+    next = nullptr;
+}
+
+temp
+linklist<T>::linklist(){
+    head = nullptr;
+    size = 0;
+}
+//temp
+//linklist<T>::linklist(linklist<T>& x){
+//    this->size = 0;
+//    this->head = nullptr;
+//    node<T>* tmp = x.head;
+//    while(tmp != nullptr){
+//        this << tmp->data;
+//        tmp = tmp->next;
+//    }
+//}
+temp
+linklist<T>::~linklist(){
+    head = nullptr;
+    size = 0;
+}
+temp
+int linklist<T>::get_size(){
+    return size;
+}
+temp
+void linklist<T>::push_back(T data){
+    if (head == nullptr){
+        head = new node<T>(data);
+    }
+    else {
+        node<T>* tmp = head;
+        while (tmp->next != nullptr){
+            tmp = tmp->next;
+        }
+        node<T>* new_data = new node<T>(data);
+        tmp->next = new_data;
+    }
+    size++;
+}
+temp
+void linklist<T>::operator <<(T data){
+    push_back(data);
+}
+temp
+T& linklist<T>::operator[](int index){
+    node<T>* current = head;
+    int i = 0;
+    while (current){
+        if (i == index){
+            return current->data;
+        }
+        current = current->next;
+        i++;
+    }
+}
+
+class task_linklist:public linklist<task_data>{
+};
+
 
 #endif // LINKLIST_H

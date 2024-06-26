@@ -1,10 +1,17 @@
 #include "task_window.h"
 #include "ui_task_window.h"
+#include <vector>
+#include "function.h"
+#include <iostream>
+#include <QMessageBox>
+using namespace std;
 
-task_window::task_window(account & new_account,QWidget *parent)
+
+task_window::task_window(task_linklist& new_list , account & new_account,QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::task_window)
     , master(new_account)
+    , list(new_list)
 {
     ui->setupUi(this);
     this->setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
@@ -19,6 +26,17 @@ task_window::task_window(account & new_account,QWidget *parent)
     ui->tasks->setDropIndicatorShown(true);
     ui->tasks->setAcceptDrops(true);
     ui->tasks->setDefaultDropAction(Qt::MoveAction);
+
+    vector<string> type_list;
+    for ( int i = 0 ; i < list.get_size() ; i++){
+        type_list.push_back(list[i].type);
+    }
+    sort(type_list.begin() , type_list.end());
+    auto it = unique(type_list.begin() , type_list.end());
+    type_list.erase(it , type_list.end());
+    for (auto element : type_list){
+        ui->comboBox->addItem(QString::fromStdString(element));
+    }
 }
 
 task_window::~task_window()
@@ -35,10 +53,12 @@ void task_window::on_exit_clicked()
 void task_window::on_add_clicked()
 {
     QListWidgetItem *item = new QListWidgetItem(ui->task_text->text() , ui->tasks);
+
     ui->tasks->addItem(item);
     item->setFlags(item->flags() | Qt::ItemIsEditable);
     ui->task_text->clear();
     ui->task_text->setFocus();
+
 }
 
 
@@ -46,5 +66,56 @@ void task_window::on_delete_task_clicked()
 {
     QListWidgetItem* item = ui->tasks->takeItem(ui->tasks->currentRow());
     delete item;
+}
+
+
+void task_window::on_save_clicked()
+{
+    for(int i = 0 ; i < list.get_size() ; i++){
+        if(list[i].type == ui->comboBox->currentText().toStdString()){
+            list[i].type = "delete type";
+
+        }
+    }
+    for ( int i = 0 ; i < ui->tasks->count() ; i++){
+        task_data tmp;
+        tmp.type = ui->comboBox->currentText().toStdString();
+        tmp.color = colour;
+        tmp.status = "uncomplete";
+        tmp.task = ui->tasks->item(i)->text().toStdString();
+        list << tmp;
+    }
+
+    for ( int i = 0 ; i < ui->completed->count() ; i++){
+        task_data tmp;
+        tmp.type = ui->comboBox->currentText().toStdString();
+        tmp.color = "green";
+        tmp.status = "complete";
+        tmp.task = ui->completed->item(i)->text().toStdString();
+        list << tmp;
+    }
+    master.save_changes(list , ui->comboBox->currentText().toStdString());
+}
+
+
+void task_window::on_show_clicked()
+{
+    string type_name = ui->comboBox->currentText().toStdString();
+    for ( int i = 0 ; i < list.get_size() ; i++){
+        if(list[i].type == type_name){
+            colour =list[i].color;
+            ui->tasks->setStyleSheet(QString::fromStdString(color(list[i].color)));
+            break;
+        }
+    }
+    for ( int i = 0 ; i < list.get_size() ; i++){
+        if(list[i].type == type_name){
+            if(list[i].status == "uncomplete")
+                ui->tasks->addItem(QString::fromStdString(list[i].task));
+            else{
+                ui->completed->addItem(QString::fromStdString(list[i].task));
+            }
+        }
+    }
 }
 

@@ -13,7 +13,7 @@ class costume_list : public QDialog
     Q_OBJECT
 
 public:
-    explicit costume_list(account &, QWidget *parent = nullptr);
+    explicit costume_list(task_linklist& , account &, QWidget *parent = nullptr);
     ~costume_list();
 
 private slots:
@@ -22,6 +22,7 @@ private slots:
 private:
     Ui::costume_list *ui;
     account master;
+    task_linklist list;
 };
 
 #endif // COSTUME_LIST_H

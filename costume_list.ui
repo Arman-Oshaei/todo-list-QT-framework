@@ -39,11 +39,76 @@
   <widget class="QLineEdit" name="color">
    <property name="geometry">
     <rect>
-     <x>320</x>
-     <y>40</y>
+     <x>520</x>
+     <y>90</y>
      <width>113</width>
      <height>26</height>
     </rect>
+   </property>
+  </widget>
+  <widget class="QRadioButton" name="black">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>90</y>
+     <width>110</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>black</string>
+   </property>
+  </widget>
+  <widget class="QRadioButton" name="red">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>120</y>
+     <width>110</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>red</string>
+   </property>
+  </widget>
+  <widget class="QRadioButton" name="yellow">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>150</y>
+     <width>110</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>yellow</string>
+   </property>
+  </widget>
+  <widget class="QRadioButton" name="pink">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>190</y>
+     <width>110</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>pink</string>
+   </property>
+  </widget>
+  <widget class="QRadioButton" name="purple">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>220</y>
+     <width>110</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>purple</string>
    </property>
   </widget>
  </widget>

@@ -13,7 +13,7 @@ class task_window : public QDialog
     Q_OBJECT
 
 public:
-    explicit task_window(account &,QWidget *parent = nullptr);
+    explicit task_window(task_linklist& ,account &,QWidget *parent = nullptr);
     ~task_window();
 
 private slots:
@@ -23,9 +23,15 @@ private slots:
 
     void on_delete_task_clicked();
 
+    void on_save_clicked();
+
+    void on_show_clicked();
+
 private:
     Ui::task_window *ui;
     account master;
+    task_linklist list;
+    string colour;
 };
 
 #endif // TASK_WINDOW_H

@@ -34,9 +34,10 @@ public:
 
     void create_account();
 
-    //void masterlinklist(vector&);
+    void masterlinklist(task_linklist&);
 
-    //void save_changes(task_linklist);
+    void save_changes(task_linklist , string);
+
 };
 
 #endif // ACCOUNT_H

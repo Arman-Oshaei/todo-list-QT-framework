@@ -28,6 +28,7 @@ private slots:
 private:
     Ui::main_window *ui;
     account master;
+    task_linklist list;
 };
 
 #endif // MAIN_WINDOW_H

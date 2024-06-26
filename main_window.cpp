@@ -12,7 +12,7 @@ main_window::main_window(account& switch_account , QWidget *parent)
     ui->setupUi(this);
     this->setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
     ui->name->setText(QString::fromStdString(master.get_name()));
-    //master.masterlinklist(list);
+    master.masterlinklist(list);
 }
 
 main_window::~main_window()
@@ -28,14 +28,14 @@ void main_window::on_exit_clicked()
 
 void main_window::on_task_clicked()
 {
-    task_window* window = new task_window(master);
+    task_window* window = new task_window(list , master);
     window->show();
 }
 
 
 void main_window::on_costume_list_clicked()
 {
-    costume_list* window = new costume_list(master);
+    costume_list* window = new costume_list(list , master);
     window->show();
 }
 

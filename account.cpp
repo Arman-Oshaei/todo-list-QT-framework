@@ -1,5 +1,6 @@
 #include "account.h"
 #include "task_data.h"
+#include <sstream>
 
 account::account() {}
 
@@ -97,32 +98,72 @@ void account::create_account(){
     }
 }
 
-// account::masterlinklist(task_linklist& list){
-//    ifstream myfile("user.csv", ios::out | ios::app);
-//    if (myfile.is_open()){
-//        string line;
-//        task_data data;
-//        while(getline (myfile , line , ',')){
-//            if (line == this->name){
-//                getline(myfile , line , ',');
-//                data.type = line;
-//
-//                getline(myfile , line , ',');
-//                data.color = line;
-//
-//                getline(myfile , line , ',');
-//                data.task = line;
-//
-//                myfile >> data.status;
-//
-//                list << data;
-//            }
-//            else {
-//                getline(myfile , line);
-//            }
-//        }
-//    }
-//    else {
-//        cout << "can`t open file for make a linklist" << endl;
-//    }
-//}
+void account::masterlinklist(task_linklist& list){
+    ifstream myfile("task.csv", ios::out | ios::app);
+    if (myfile.is_open()){
+        string line;
+        task_data data;
+        while(getline (myfile , line , ',')){
+            if (line == this->username){
+                getline(myfile , line , ',');
+                data.type = line;
+
+                getline(myfile , line , ',');
+                data.color = line;
+
+                getline(myfile , line , ',');
+                data.status = line;
+
+                getline(myfile , line);
+                data.task = line;
+
+                list << data;
+            }
+            else {
+                getline(myfile , line);
+            }
+        }
+    }
+    else {
+        cout << "can`t open file for make a linklist" << endl;
+    }
+}
+
+void account::save_changes(task_linklist list , string type_name){
+    ifstream myfile("task.csv");
+    if(!myfile.is_open()){
+        cerr << "can`t open file to ave the changes" << endl;
+        return;
+    }
+    stringstream modified_data;
+    string line;
+    while (getline(myfile , line , ',')){
+        if(line == this->get_username()){
+            getline(myfile , line);
+        }
+        else {
+            modified_data << line << ',';
+            getline(myfile , line);
+            modified_data << line << endl;
+        }
+    }
+    myfile.close();
+
+    ofstream outputfile("task.csv");
+    if(!outputfile.is_open()){
+        cerr << "can`open file to save changes" << endl;
+        return;
+    }
+    outputfile << modified_data.str();
+    for ( int i = 0 ; i < list.get_size() ; i++){
+        if (list[i].type == "delete type"){
+            continue;
+        }
+        outputfile << this->username <<','
+                   << type_name <<','
+                   << list[i].color <<','
+                   << list[i].status <<','
+                   << list[i].task << endl;
+    }
+    outputfile.close();
+}
