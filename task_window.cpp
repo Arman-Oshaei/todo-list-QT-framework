@@ -4,6 +4,7 @@
 #include "function.h"
 #include <iostream>
 #include <QMessageBox>
+#include "add_info_window.h"
 using namespace std;
 
 
@@ -112,10 +113,21 @@ void task_window::on_show_clicked()
         if(list[i].type == type_name){
             if(list[i].status == "uncomplete")
                 ui->tasks->addItem(QString::fromStdString(list[i].task));
-            else{
+            else if (list[i].status == "complete"){
                 ui->completed->addItem(QString::fromStdString(list[i].task));
             }
         }
     }
+}
+
+
+
+
+void task_window::on_important_clicked()
+{
+    QListWidgetItem* item = ui->tasks->takeItem(ui->tasks->currentRow());
+    add_info_window *window =new add_info_window(list , master , item->text().toStdString() , colour);
+    window->show();
+    delete item;
 }
 

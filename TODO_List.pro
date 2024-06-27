@@ -10,6 +10,7 @@ CONFIG += c++17
 
 SOURCES += \
     account.cpp \
+    add_info_window.cpp \
     costume_list.cpp \
     function.cpp \
     linklist.cpp \
@@ -23,6 +24,7 @@ SOURCES += \
 
 HEADERS += \
     account.h \
+    add_info_window.h \
     costume_list.h \
     function.h \
     linklist.h \
@@ -34,6 +36,7 @@ HEADERS += \
     task_window.h
 
 FORMS += \
+    add_info_window.ui \
     costume_list.ui \
     main_window.ui \
     planned_window.ui \

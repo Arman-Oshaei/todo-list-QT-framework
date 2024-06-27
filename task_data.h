@@ -11,6 +11,7 @@ public:
     string color;
     string task;
     string status;
+    string info;
 
 public:
     task_data();

@@ -27,6 +27,8 @@ private slots:
 
     void on_show_clicked();
 
+    void on_important_clicked();
+
 private:
     Ui::task_window *ui;
     account master;

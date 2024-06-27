@@ -114,8 +114,17 @@ void account::masterlinklist(task_linklist& list){
                 getline(myfile , line , ',');
                 data.status = line;
 
-                getline(myfile , line);
-                data.task = line;
+                if(data.type == "star"){
+                    getline(myfile , line , ',');
+                    data.task = line;
+                    getline(myfile , line);
+                    data.info = line;
+                }
+                else {
+                    getline(myfile , line);
+                    data.task = line;
+                }
+
 
                 list << data;
             }
@@ -162,8 +171,15 @@ void account::save_changes(task_linklist list , string type_name){
         outputfile << this->username <<','
                    << type_name <<','
                    << list[i].color <<','
-                   << list[i].status <<','
-                   << list[i].task << endl;
+                   << list[i].status <<',';
+        if(list[i].status == "star"){
+            outputfile << list[i].task << ','
+                       << list[i].info << endl;
+        }
+        else{
+            outputfile << list[i].task << endl;
+        }
     }
     outputfile.close();
 }
+
