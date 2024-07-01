@@ -13,7 +13,7 @@ class add_info_window : public QDialog
     Q_OBJECT
 
 public:
-    explicit add_info_window(task_linklist& ,account & , string , string ,QWidget *parent = nullptr);
+    explicit add_info_window(task_linklist& ,account & ,string, string , string ,QWidget *parent = nullptr);
     ~add_info_window();
 
 private slots:
@@ -25,6 +25,7 @@ private:
     account master;
     string information;
     string colour;
+    string type;
 };
 
 #endif // ADD_INFO_WINDOW_H

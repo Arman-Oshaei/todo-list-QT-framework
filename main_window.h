@@ -25,6 +25,10 @@ private slots:
 
     void on_planned_clicked();
 
+    void on_my_day_clicked();
+
+    void on_important_clicked();
+
 private:
     Ui::main_window *ui;
     account master;

@@ -2,6 +2,9 @@
 #include "ui_main_window.h"
 #include "task_window.h"
 #include "costume_list.h"
+#include "planned_window.h"
+#include "myday_window.h"
+#include "star_tasks_window.h"
 #include <QString>
 
 main_window::main_window(account& switch_account , QWidget *parent)
@@ -42,6 +45,21 @@ void main_window::on_costume_list_clicked()
 
 void main_window::on_planned_clicked()
 {
+    planned_window* window = new planned_window(list , master);
+    window->show();
+}
 
+
+void main_window::on_my_day_clicked()
+{
+    Myday_window* window = new Myday_window(list , master);
+    window->show();
+}
+
+
+void main_window::on_important_clicked()
+{
+    star_tasks_window* window = new star_tasks_window(list , master);
+    window->show();
 }
 

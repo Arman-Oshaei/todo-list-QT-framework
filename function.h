@@ -6,6 +6,6 @@
 using namespace std;
 
 string color(string);
-
-
+bool check_date(string , string);
+int month(string);
 #endif // FUNCTION_H

@@ -33,7 +33,7 @@ private:
     Ui::task_window *ui;
     account master;
     task_linklist list;
-    string colour;
+    string colour = "black";
 };
 
 #endif // TASK_WINDOW_H

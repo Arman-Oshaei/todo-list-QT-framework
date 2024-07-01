@@ -114,7 +114,7 @@ void account::masterlinklist(task_linklist& list){
                 getline(myfile , line , ',');
                 data.status = line;
 
-                if(data.type == "star"){
+                if(data.status == "star" || data.status == "planned"){
                     getline(myfile , line , ',');
                     data.task = line;
                     getline(myfile , line);
@@ -168,11 +168,25 @@ void account::save_changes(task_linklist list , string type_name){
         if (list[i].type == "delete type"){
             continue;
         }
+        if(list[i].type != type_name){
+            outputfile << this->username <<','
+                       << list[i].type <<','
+                       << list[i].color <<','
+                       << list[i].status <<',';
+            if(list[i].status == "star" || list[i].status == "planned"){
+                outputfile << list[i].task << ','
+                           << list[i].info << endl;
+            }
+            else{
+                outputfile << list[i].task << endl;
+            }
+            continue;
+        }
         outputfile << this->username <<','
                    << type_name <<','
                    << list[i].color <<','
                    << list[i].status <<',';
-        if(list[i].status == "star"){
+        if(list[i].status == "star" || list[i].status == "planned"){
             outputfile << list[i].task << ','
                        << list[i].info << endl;
         }

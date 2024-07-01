@@ -16,9 +16,11 @@ SOURCES += \
     linklist.cpp \
     main.cpp \
     main_window.cpp \
+    myday_window.cpp \
     planned_window.cpp \
     sign_in_window.cpp \
     sign_up_window.cpp \
+    star_tasks_window.cpp \
     task_data.cpp \
     task_window.cpp
 
@@ -29,9 +31,11 @@ HEADERS += \
     function.h \
     linklist.h \
     main_window.h \
+    myday_window.h \
     planned_window.h \
     sign_in_window.h \
     sign_up_window.h \
+    star_tasks_window.h \
     task_data.h \
     task_window.h
 
@@ -39,9 +43,11 @@ FORMS += \
     add_info_window.ui \
     costume_list.ui \
     main_window.ui \
+    myday_window.ui \
     planned_window.ui \
     sign_in_window.ui \
     sign_up_window.ui \
+    star_tasks_window.ui \
     task_window.ui
 
 # Default rules for deployment.

@@ -74,8 +74,9 @@ void task_window::on_save_clicked()
 {
     for(int i = 0 ; i < list.get_size() ; i++){
         if(list[i].type == ui->comboBox->currentText().toStdString()){
+            if(list[i].status == "star")
+                continue;
             list[i].type = "delete type";
-
         }
     }
     for ( int i = 0 ; i < ui->tasks->count() ; i++){
@@ -104,7 +105,9 @@ void task_window::on_show_clicked()
     string type_name = ui->comboBox->currentText().toStdString();
     for ( int i = 0 ; i < list.get_size() ; i++){
         if(list[i].type == type_name){
-            colour =list[i].color;
+            if(list[i].color != "green"){
+                colour =list[i].color;
+            }
             ui->tasks->setStyleSheet(QString::fromStdString(color(list[i].color)));
             break;
         }
@@ -126,7 +129,9 @@ void task_window::on_show_clicked()
 void task_window::on_important_clicked()
 {
     QListWidgetItem* item = ui->tasks->takeItem(ui->tasks->currentRow());
-    add_info_window *window =new add_info_window(list , master , item->text().toStdString() , colour);
+    add_info_window *window =new add_info_window(list , master ,
+                                                 ui->comboBox->currentText().toStdString()
+                                                , item->text().toStdString() , colour);
     window->show();
     delete item;
 }
