@@ -5,6 +5,7 @@
 #include <iostream>
 #include <QMessageBox>
 #include "add_info_window.h"
+#include "main_window.h"
 using namespace std;
 
 
@@ -47,6 +48,8 @@ task_window::~task_window()
 
 void task_window::on_exit_clicked()
 {
+    main_window* window = new main_window(master);
+    window->show();
     this->close();
 }
 

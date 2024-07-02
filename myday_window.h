@@ -19,6 +19,8 @@ public:
 private slots:
     void on_exit_clicked();
 
+    void on_done_clicked();
+
 private:
     Ui::Myday_window *ui;
     account master;

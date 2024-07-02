@@ -19,6 +19,8 @@ public:
 private slots:
     void on_ok_clicked();
 
+    void on_exit_clicked();
+
 private:
     Ui::costume_list *ui;
     account master;

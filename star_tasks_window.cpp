@@ -3,6 +3,7 @@
 #include <QString>
 #include "function.h"
 #include <sstream>
+#include "main_window.h"
 
 star_tasks_window::star_tasks_window(task_linklist& new_list , account& new_account , QWidget *parent)
     : QDialog(parent)
@@ -33,6 +34,8 @@ star_tasks_window::~star_tasks_window()
 void star_tasks_window::on_exit_clicked()
 {
     master.save_changes(list , ui->comboBox->currentText().toStdString());
+    main_window* window = new main_window(master);
+    window->show();
     this->close();
 }
 

@@ -4,6 +4,7 @@
 #include <sstream>
 #include <string>
 #include "function.h"
+#include "main_window.h"
 
 planned_window::planned_window(task_linklist& new_list , account& new_account , QWidget *parent)
     : QDialog(parent)
@@ -33,6 +34,8 @@ planned_window::~planned_window()
 
 void planned_window::on_exit_clicked()
 {
+    main_window* window = new main_window(master);
+    window->show();
     this->close();
 }
 

@@ -104,6 +104,19 @@
     <string>create costume list</string>
    </property>
   </widget>
+  <widget class="QLabel" name="redbutton">
+   <property name="geometry">
+    <rect>
+     <x>410</x>
+     <y>160</y>
+     <width>63</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>TextLabel</string>
+   </property>
+  </widget>
  </widget>
  <resources/>
  <connections/>

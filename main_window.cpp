@@ -6,6 +6,7 @@
 #include "myday_window.h"
 #include "star_tasks_window.h"
 #include <QString>
+#include <QDate>
 
 main_window::main_window(account& switch_account , QWidget *parent)
     : QDialog(parent)
@@ -16,6 +17,13 @@ main_window::main_window(account& switch_account , QWidget *parent)
     this->setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
     ui->name->setText(QString::fromStdString(master.get_name()));
     master.masterlinklist(list);
+    int today_task = 0;
+    for(int i = 0 ; i < list.get_size() ; i++){
+        if(list[i].info == QDate::currentDate().toString().toStdString()){
+            today_task ++;
+        }
+    }
+    ui->redbutton->setText(QString::number(today_task));
 }
 
 main_window::~main_window()
@@ -33,6 +41,7 @@ void main_window::on_task_clicked()
 {
     task_window* window = new task_window(list , master);
     window->show();
+    this->close();
 }
 
 
@@ -40,6 +49,7 @@ void main_window::on_costume_list_clicked()
 {
     costume_list* window = new costume_list(list , master);
     window->show();
+    this->close();
 }
 
 
@@ -47,6 +57,7 @@ void main_window::on_planned_clicked()
 {
     planned_window* window = new planned_window(list , master);
     window->show();
+    this->close();
 }
 
 
@@ -54,6 +65,7 @@ void main_window::on_my_day_clicked()
 {
     Myday_window* window = new Myday_window(list , master);
     window->show();
+    this->close();
 }
 
 
@@ -61,5 +73,7 @@ void main_window::on_important_clicked()
 {
     star_tasks_window* window = new star_tasks_window(list , master);
     window->show();
+    this->close();
+
 }
 
