@@ -7,6 +7,8 @@
 #include "star_tasks_window.h"
 #include <QString>
 #include <QDate>
+//#include "pdf_window.h"
+#include "extra_window.h"
 
 main_window::main_window(account& switch_account , QWidget *parent)
     : QDialog(parent)
@@ -75,5 +77,16 @@ void main_window::on_important_clicked()
     window->show();
     this->close();
 
+}
+
+
+void main_window::on_pdf_clicked()
+{
+
+    //pdf_window* window = new pdf_window(list , master);
+    //window->show();
+    extra_window* window = new extra_window(list , master);
+    window->show();
+    this->close();
 }
 

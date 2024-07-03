@@ -31,6 +31,8 @@ task_window::task_window(task_linklist& new_list , account & new_account,QWidget
 
     vector<string> type_list;
     for ( int i = 0 ; i < list.get_size() ; i++){
+        if(list[i].type == "planned")
+            continue;
         type_list.push_back(list[i].type);
     }
     sort(type_list.begin() , type_list.end());

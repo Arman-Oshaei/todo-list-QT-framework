@@ -18,7 +18,8 @@ planned_window::planned_window(task_linklist& new_list , account& new_account , 
     string today = QDate::currentDate().toString().toStdString();
     for (int i = 0 ; i < list.get_size() ; i++){
         if (list[i].type == "planned"){
-            if(check_date(today , list[i].info))
+            if(check_date(today , list[i].info) ||
+                list[i].info == today)
                 ui->tasks->addItem(QString::fromStdString(list[i].info + " -> " + list[i].task));
             else{
                 list[i].type = "delete type";

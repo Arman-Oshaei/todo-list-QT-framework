@@ -34,15 +34,15 @@ public:
 };
 
 
-#define temp template<class T>
+//#define temp template<class T>
 
-temp
+template<class T>
 node<T>::node(T a){
     data = a;
     next = nullptr;
 }
 
-temp
+template<class T>
 linklist<T>::linklist(){
     head = nullptr;
     size = 0;
@@ -57,16 +57,16 @@ linklist<T>::linklist(){
 //        tmp = tmp->next;
 //    }
 //}
-temp
+template<class T>
 linklist<T>::~linklist(){
     head = nullptr;
     size = 0;
 }
-temp
+template<class T>
 int linklist<T>::get_size(){
     return size;
 }
-temp
+template<class T>
 void linklist<T>::push_back(T data){
     if (head == nullptr){
         head = new node<T>(data);
@@ -81,11 +81,11 @@ void linklist<T>::push_back(T data){
     }
     size++;
 }
-temp
+template<class T>
 void linklist<T>::operator <<(T data){
     push_back(data);
 }
-temp
+template<class T>
 T& linklist<T>::operator[](int index){
     node<T>* current = head;
     int i = 0;

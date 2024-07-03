@@ -10,12 +10,14 @@ Myday_window::Myday_window(task_linklist& new_list , account& new_account , QWid
     , list(new_list)
 {
     ui->setupUi(this);
+
     this->setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
     string today = QDate::currentDate().toString().toStdString();
+    ui->date->setText(QString::fromStdString(today));
     for (int i = 0 ; i < list.get_size() ; i++){
         if (list[i].type == "planned"){
             if(list[i].info == today)
-                ui->tasks->addItem(QString::fromStdString(list[i].info + " -> " + list[i].task));
+                ui->tasks->addItem(QString::fromStdString(list[i].task));
             else{
                 list[i].type = "delete type";
             }

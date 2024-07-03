@@ -29,6 +29,8 @@ private slots:
 
     void on_important_clicked();
 
+    void on_pdf_clicked();
+
 private:
     Ui::main_window *ui;
     account master;

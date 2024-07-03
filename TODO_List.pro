@@ -1,5 +1,8 @@
 QT       += core gui
 
+QT += core gui printsupport
+
+QT += core gui widgets
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++17
@@ -12,11 +15,13 @@ SOURCES += \
     account.cpp \
     add_info_window.cpp \
     costume_list.cpp \
+    extra_window.cpp \
     function.cpp \
     linklist.cpp \
     main.cpp \
     main_window.cpp \
     myday_window.cpp \
+    pdf_window.cpp \
     planned_window.cpp \
     sign_in_window.cpp \
     sign_up_window.cpp \
@@ -28,10 +33,12 @@ HEADERS += \
     account.h \
     add_info_window.h \
     costume_list.h \
+    extra_window.h \
     function.h \
     linklist.h \
     main_window.h \
     myday_window.h \
+    pdf_window.h \
     planned_window.h \
     sign_in_window.h \
     sign_up_window.h \
@@ -42,8 +49,10 @@ HEADERS += \
 FORMS += \
     add_info_window.ui \
     costume_list.ui \
+    extra_window.ui \
     main_window.ui \
     myday_window.ui \
+    pdf_window.ui \
     planned_window.ui \
     sign_in_window.ui \
     sign_up_window.ui \
