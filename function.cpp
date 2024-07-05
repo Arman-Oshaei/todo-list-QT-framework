@@ -11,7 +11,12 @@ string color(string color){
     else if(color == "yellow")
         return "color: rgb(255,255,0)";
     else if (color == "pink")
-        return "color: rgb(255,192,203)";
+        return "color: rgb(255, 92, 255)";
+    else if(color == "orange")
+        return "color: rgb(255, 162, 0)";
+    else if(color == "blue")
+        return "color: rgb(0, 38, 255)";
+
     else return "color: rgb(0,0,0)";
 }
 

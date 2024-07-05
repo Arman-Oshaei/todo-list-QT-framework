@@ -20,6 +20,8 @@ public:
 private slots:
     void on_creatPDF_clicked();
 
+    void on_exit_clicked();
+
 private:
     Ui::extra_window *ui;
     task_linklist list;

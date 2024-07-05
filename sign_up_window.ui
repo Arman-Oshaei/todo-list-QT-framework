@@ -6,161 +6,228 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>721</width>
-    <height>658</height>
+    <width>837</width>
+    <height>480</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
+  <widget class="QLabel" name="label_2">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>-10</y>
+     <width>841</width>
+     <height>551</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix1/todo list img/sign up window.jpg);</string>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
   <widget class="QPushButton" name="exit">
    <property name="geometry">
     <rect>
-     <x>580</x>
-     <y>30</y>
-     <width>93</width>
-     <height>29</height>
+     <x>770</x>
+     <y>-10</y>
+     <width>71</width>
+     <height>91</height>
     </rect>
    </property>
+   <property name="cursor">
+    <cursorShape>CrossCursor</cursorShape>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/exit.png);</string>
+   </property>
    <property name="text">
-    <string>exit</string>
+    <string/>
    </property>
   </widget>
   <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>40</y>
+     <x>60</x>
+     <y>20</y>
      <width>111</width>
-     <height>41</height>
+     <height>61</height>
     </rect>
    </property>
    <property name="font">
     <font>
-     <pointsize>16</pointsize>
+     <family>Segoe UI</family>
+     <pointsize>18</pointsize>
+     <italic>false</italic>
+     <bold>true</bold>
     </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(255, 255, 255);
+font: 700 18pt &quot;Segoe UI&quot;;</string>
    </property>
    <property name="text">
     <string>sign up</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="name">
-   <property name="geometry">
-    <rect>
-     <x>90</x>
-     <y>140</y>
-     <width>231</width>
-     <height>61</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="number">
-   <property name="geometry">
-    <rect>
-     <x>130</x>
-     <y>230</y>
-     <width>113</width>
-     <height>26</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="username">
-   <property name="geometry">
-    <rect>
-     <x>130</x>
-     <y>280</y>
-     <width>113</width>
-     <height>26</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="password">
-   <property name="geometry">
-    <rect>
-     <x>130</x>
-     <y>330</y>
-     <width>113</width>
-     <height>26</height>
-    </rect>
    </property>
   </widget>
   <widget class="QPushButton" name="sign_up">
    <property name="geometry">
     <rect>
-     <x>150</x>
-     <y>450</y>
-     <width>93</width>
-     <height>29</height>
+     <x>40</x>
+     <y>390</y>
+     <width>111</width>
+     <height>91</height>
     </rect>
    </property>
+   <property name="cursor">
+    <cursorShape>PointingHandCursor</cursorShape>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/sign-up.png);</string>
+   </property>
    <property name="text">
-    <string>sign up</string>
+    <string/>
    </property>
   </widget>
   <widget class="QLabel" name="error">
    <property name="geometry">
     <rect>
-     <x>380</x>
-     <y>390</y>
-     <width>311</width>
-     <height>101</height>
+     <x>150</x>
+     <y>440</y>
+     <width>371</width>
+     <height>35</height>
     </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">color: rgb(255, 0, 0);
+font: 12pt &quot;Segoe UI&quot;;</string>
    </property>
    <property name="text">
     <string>this information have already been taken</string>
    </property>
   </widget>
-  <widget class="QLabel" name="error_name">
-   <property name="geometry">
-    <rect>
-     <x>340</x>
-     <y>160</y>
-     <width>63</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>TextLabel</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="error_number">
-   <property name="geometry">
-    <rect>
-     <x>270</x>
-     <y>230</y>
-     <width>63</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>TextLabel</string>
-   </property>
-  </widget>
   <widget class="QLabel" name="error_username">
    <property name="geometry">
     <rect>
-     <x>270</x>
-     <y>280</y>
-     <width>63</width>
-     <height>20</height>
+     <x>350</x>
+     <y>230</y>
+     <width>41</width>
+     <height>41</height>
     </rect>
    </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/circle.png);</string>
+   </property>
    <property name="text">
-    <string>TextLabel</string>
+    <string/>
+   </property>
+  </widget>
+  <widget class="QLabel" name="error_name">
+   <property name="geometry">
+    <rect>
+     <x>350</x>
+     <y>110</y>
+     <width>41</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/circle.png);</string>
+   </property>
+   <property name="text">
+    <string/>
    </property>
   </widget>
   <widget class="QLabel" name="error_password">
    <property name="geometry">
     <rect>
-     <x>270</x>
-     <y>330</y>
-     <width>63</width>
-     <height>20</height>
+     <x>350</x>
+     <y>300</y>
+     <width>41</width>
+     <height>41</height>
     </rect>
    </property>
-   <property name="text">
-    <string>TextLabel</string>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/circle.png);</string>
    </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+  <widget class="QLabel" name="error_number">
+   <property name="geometry">
+    <rect>
+     <x>350</x>
+     <y>170</y>
+     <width>41</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/circle.png);</string>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+  <widget class="QWidget" name="">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>90</y>
+     <width>351</width>
+     <height>261</height>
+    </rect>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLineEdit" name="name">
+      <property name="styleSheet">
+       <string notr="true">background-color:rgba(0 ,0 , 0 , 0);
+font: 20pt &quot;Segoe UI&quot;;
+border:none;
+border-bottom: 2px solid rgba( 105 , 118 , 132 , 255);
+padding-bottom: 7px;</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLineEdit" name="number">
+      <property name="styleSheet">
+       <string notr="true">background-color:rgba(0 ,0 , 0 , 0);
+font: 20pt &quot;Segoe UI&quot;;
+border:none;
+border-bottom: 2px solid rgba( 105 , 118 , 132 , 255);
+padding-bottom: 7px;</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLineEdit" name="username">
+      <property name="styleSheet">
+       <string notr="true">background-color:rgba(0 ,0 , 0 , 0);
+font: 20pt &quot;Segoe UI&quot;;
+border:none;
+border-bottom: 2px solid rgba( 105 , 118 , 132 , 255);
+padding-bottom: 7px;</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLineEdit" name="password">
+      <property name="styleSheet">
+       <string notr="true">background-color:rgba(0 ,0 , 0 , 0);
+font: 20pt &quot;Segoe UI&quot;;
+border:none;
+border-bottom: 2px solid rgba( 105 , 118 , 132 , 255);
+padding-bottom: 7px;</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
   </widget>
  </widget>
  <resources/>

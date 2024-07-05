@@ -25,7 +25,14 @@ main_window::main_window(account& switch_account , QWidget *parent)
             today_task ++;
         }
     }
-    ui->redbutton->setText(QString::number(today_task));
+
+    if(today_task == 0){
+        ui->number->hide();
+        ui->redbutton->hide();
+    }
+    else{
+        ui->number->setText(QString::number(today_task));
+    }
 }
 
 main_window::~main_window()

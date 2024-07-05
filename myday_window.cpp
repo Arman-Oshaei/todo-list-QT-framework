@@ -43,7 +43,7 @@ void Myday_window::on_done_clicked()
 {
     QListWidgetItem * item = ui->tasks->takeItem(ui->tasks->currentRow());
     for (int i = 0 ; i < list.get_size() ; i++){
-        if((list[i].info + " -> " + list[i].task) == item->text().toStdString()){
+        if((list[i].task) == item->text().toStdString()){
             list[i].type = "delete type";
             break;
         }

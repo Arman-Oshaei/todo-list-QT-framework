@@ -6,34 +6,61 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>681</width>
-    <height>539</height>
+    <width>440</width>
+    <height>438</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>441</width>
+     <height>441</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix1/todo list img/add info.jpg);</string>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
   <widget class="QLineEdit" name="info">
    <property name="geometry">
     <rect>
-     <x>170</x>
-     <y>180</y>
-     <width>331</width>
-     <height>61</height>
+     <x>110</x>
+     <y>140</y>
+     <width>191</width>
+     <height>41</height>
     </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color:rgba(0 ,0 , 0 , 0.3);
+color: rgb(255, 255, 255);
+border:none;
+border-bottom: 1px solid rgba( 105 , 118 , 132 , 255);
+padding-bottom: 7px;
+font: italic 16pt &quot;Segoe UI&quot;;</string>
    </property>
   </widget>
   <widget class="QPushButton" name="save">
    <property name="geometry">
     <rect>
-     <x>280</x>
-     <y>310</y>
-     <width>93</width>
-     <height>29</height>
+     <x>170</x>
+     <y>200</y>
+     <width>71</width>
+     <height>61</height>
     </rect>
    </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/document.png);</string>
+   </property>
    <property name="text">
-    <string>PushButton</string>
+    <string/>
    </property>
   </widget>
  </widget>

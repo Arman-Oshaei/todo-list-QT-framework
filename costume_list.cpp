@@ -41,6 +41,12 @@ void costume_list::on_ok_clicked()
     else if (ui->purple->isChecked()){
         tmp.color = "purple";
     }
+    else if(ui->orange->isChecked()){
+        tmp.color = "orange";
+    }
+    else if(ui->blue->isChecked()){
+        tmp.color = "blue";
+    }
 
     tmp.status = "uncomplete";
     list << tmp;

@@ -82,3 +82,10 @@ void planned_window::on_save_clicked()
     master.save_changes(list , "planned");
 }
 
+
+void planned_window::on_delete_2_clicked()
+{
+    QListWidgetItem* item = ui->tasks->takeItem(ui->tasks->currentRow());
+    delete item;
+}
+

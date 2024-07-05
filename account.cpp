@@ -102,9 +102,10 @@ void account::masterlinklist(task_linklist& list){
     ifstream myfile("task.csv", ios::out | ios::app);
     if (myfile.is_open()){
         string line;
-        task_data data;
+
         while(getline (myfile , line , ',')){
             if (line == this->username){
+                task_data data;
                 getline(myfile , line , ',');
                 data.type = line;
 

@@ -23,6 +23,8 @@ private slots:
 
     void on_save_clicked();
 
+    void on_delete_2_clicked();
+
 private:
     Ui::planned_window *ui;
     account master;

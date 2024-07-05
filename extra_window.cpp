@@ -1,5 +1,6 @@
 #include "extra_window.h"
 #include "ui_extra_window.h"
+#include "main_window.h"
 #include <QTextDocument>
 #include <QPrinter>
 
@@ -80,5 +81,14 @@ void extra_window::on_creatPDF_clicked()
                              "uncomplete {color:red;}");
     doc.setHtml(tasks);
     doc.print(&printer);
+}
+
+
+void extra_window::on_exit_clicked()
+{
+    main_window* window = new main_window(master);
+    window->show();
+    this->close();
+
 }
 

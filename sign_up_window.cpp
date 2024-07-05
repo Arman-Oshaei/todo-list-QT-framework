@@ -1,6 +1,7 @@
 #include "sign_up_window.h"
 #include "ui_sign_up_window.h"
 #include "account.h"
+#include "sign_in_window.h"
 
 sign_up_window::sign_up_window(QWidget *parent)
     : QDialog(parent)
@@ -33,6 +34,10 @@ void sign_up_window::on_exit_clicked()
 void sign_up_window::on_sign_up_clicked()
 {
     account master;
+    ui->error_name->hide();
+    ui->error_number->hide();
+    ui->error_username->hide();
+    ui->error_password->hide();
     bool complete_slot = true;
     if(ui->name->text().isEmpty()){
         ui->error_name->show();
@@ -58,6 +63,8 @@ void sign_up_window::on_sign_up_clicked()
         master.set_password(ui->password->text().toStdString());
         if(master.check_account_for_sign_up()){
             master.create_account();
+            sign_in_window* window = new sign_in_window();
+            window->show();
             this->close();
         }
         else{

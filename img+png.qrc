@@ -1,0 +1,40 @@
+<RCC>
+    <qresource prefix="/new/prefix1">
+        <file>todo list img/login page.jpg</file>
+        <file>todo list img/main window.jpg</file>
+        <file>todo list img/main window2.jpg</file>
+        <file>todo list img/my day window.jpg</file>
+        <file>todo list img/pdf window.jpg</file>
+        <file>todo list img/planned window.jpg</file>
+        <file>todo list img/sign up window.jpg</file>
+        <file>todo list img/task window.jpg</file>
+        <file>todo list img/star task.jpg</file>
+        <file>todo list img/creaate list.jpg</file>
+        <file>todo list img/add info.jpg</file>
+    </qresource>
+    <qresource prefix="/new/prefix2">
+        <file>todo list png/delete.png</file>
+        <file>todo list png/exit.png</file>
+        <file>todo list png/favorite.png</file>
+        <file>todo list png/log in button.png</file>
+        <file>todo list png/notification.png</file>
+        <file>todo list png/save.png</file>
+        <file>todo list png/sign-up.png</file>
+        <file>todo list png/today.png</file>
+        <file>todo list png/password.png</file>
+        <file>todo list png/circle.png</file>
+        <file>todo list png/add-task.png</file>
+        <file>todo list png/file.png</file>
+        <file>todo list png/reminder.png</file>
+        <file>todo list png/schedule.png</file>
+        <file>todo list png/to-do-list.png</file>
+        <file>todo list png/web-design.png</file>
+        <file>todo list png/rating.png</file>
+        <file>todo list png/printer.png</file>
+        <file>todo list png/done.png</file>
+        <file>todo list png/to-do.png</file>
+        <file>todo list png/refresh (1).png</file>
+        <file>todo list png/checklist.png</file>
+        <file>todo list png/document.png</file>
+    </qresource>
+</RCC>

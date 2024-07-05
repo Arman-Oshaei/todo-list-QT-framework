@@ -6,47 +6,98 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>477</width>
-    <height>535</height>
+    <width>417</width>
+    <height>515</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>-20</x>
+     <y>-10</y>
+     <width>441</width>
+     <height>541</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix1/todo list img/pdf window.jpg);</string>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
   <widget class="QComboBox" name="comboBox">
    <property name="geometry">
     <rect>
-     <x>220</x>
-     <y>100</y>
-     <width>80</width>
-     <height>26</height>
+     <x>100</x>
+     <y>50</y>
+     <width>201</width>
+     <height>71</height>
     </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color:rgba(0 ,0 , 0 , 100);
+font: 300 italic 24pt &quot;Segoe UI&quot;;
+color: rgb(255, 255, 255);
+border:none;
+padding-bottom: 7px;</string>
    </property>
   </widget>
   <widget class="QPushButton" name="exit">
    <property name="geometry">
     <rect>
-     <x>380</x>
-     <y>0</y>
-     <width>93</width>
-     <height>29</height>
+     <x>350</x>
+     <y>-10</y>
+     <width>61</width>
+     <height>71</height>
     </rect>
    </property>
+   <property name="cursor">
+    <cursorShape>CrossCursor</cursorShape>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/exit.png);</string>
+   </property>
    <property name="text">
-    <string>PushButton</string>
+    <string/>
    </property>
   </widget>
   <widget class="QPushButton" name="creatPDF">
    <property name="geometry">
     <rect>
-     <x>220</x>
-     <y>180</y>
-     <width>93</width>
-     <height>29</height>
+     <x>160</x>
+     <y>360</y>
+     <width>81</width>
+     <height>101</height>
     </rect>
    </property>
+   <property name="cursor">
+    <cursorShape>BusyCursor</cursorShape>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/printer.png);</string>
+   </property>
    <property name="text">
-    <string>PushButton</string>
+    <string/>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_2">
+   <property name="geometry">
+    <rect>
+     <x>180</x>
+     <y>460</y>
+     <width>71</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">font: 300 14pt &quot;Segoe UI&quot;;</string>
+   </property>
+   <property name="text">
+    <string>Print</string>
    </property>
   </widget>
  </widget>

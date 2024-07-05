@@ -46,5 +46,17 @@ void sign_in_window::on_sign_up_clicked()
 {
     sign_up_window* window = new sign_up_window;
     window->show();
+    this->close();
+}
+
+
+void sign_in_window::on_show_password_clicked()
+{
+    if(ui->password->echoMode() == QLineEdit::EchoMode::Password){
+        ui->password->setEchoMode(QLineEdit::EchoMode::Normal);
+    }
+    else{
+        ui->password->setEchoMode(QLineEdit::EchoMode::Password);
+    }
 }
 

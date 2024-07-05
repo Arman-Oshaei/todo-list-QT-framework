@@ -6,60 +6,93 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>709</width>
-    <height>579</height>
+    <width>688</width>
+    <height>675</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>691</width>
+     <height>681</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix1/todo list img/my day window.jpg);</string>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
   <widget class="QListWidget" name="tasks">
    <property name="geometry">
     <rect>
-     <x>60</x>
-     <y>150</y>
+     <x>0</x>
+     <y>110</y>
      <width>381</width>
-     <height>381</height>
+     <height>391</height>
     </rect>
    </property>
-  </widget>
-  <widget class="QPushButton" name="exit">
-   <property name="geometry">
-    <rect>
-     <x>610</x>
-     <y>10</y>
-     <width>93</width>
-     <height>29</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>PushButton</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="done">
-   <property name="geometry">
-    <rect>
-     <x>520</x>
-     <y>260</y>
-     <width>93</width>
-     <height>29</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>PushButton</string>
+   <property name="styleSheet">
+    <string notr="true">background-color:rgba(0 ,0 , 0 , 0);
+color: rgb(255, 255, 255);
+border:none;
+border-bottom: 1px solid rgba( 105 , 118 , 132 , 255);
+padding-bottom: 7px;
+font: 900 italic 20pt &quot;Segoe UI&quot;;</string>
    </property>
   </widget>
   <widget class="QLabel" name="date">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>20</y>
-     <width>191</width>
-     <height>20</height>
+     <x>30</x>
+     <y>30</y>
+     <width>201</width>
+     <height>35</height>
     </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">font: 700 italic 20pt &quot;Segoe UI&quot;;</string>
    </property>
    <property name="text">
     <string>TextLabel</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="done">
+   <property name="geometry">
+    <rect>
+     <x>490</x>
+     <y>260</y>
+     <width>121</width>
+     <height>111</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/done.png);</string>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="exit">
+   <property name="geometry">
+    <rect>
+     <x>620</x>
+     <y>-10</y>
+     <width>71</width>
+     <height>81</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border-image: url(:/new/prefix2/todo list png/exit.png);</string>
+   </property>
+   <property name="text">
+    <string/>
    </property>
   </widget>
  </widget>

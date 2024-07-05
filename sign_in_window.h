@@ -24,6 +24,8 @@ private slots:
 
     void on_sign_up_clicked();
 
+    void on_show_password_clicked();
+
 private:
     Ui::sign_in_window *ui;
 };

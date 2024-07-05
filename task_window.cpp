@@ -6,6 +6,7 @@
 #include <QMessageBox>
 #include "add_info_window.h"
 #include "main_window.h"
+#include <QFont>
 using namespace std;
 
 
@@ -113,7 +114,14 @@ void task_window::on_show_clicked()
             if(list[i].color != "green"){
                 colour =list[i].color;
             }
-            ui->tasks->setStyleSheet(QString::fromStdString(color(list[i].color)));
+            QString csscode;
+            csscode = "background-color:rgba(0 ,0 , 0 , 0.7);color: rgb(255, 0, 0);border:none;border-bottom: 2px solid rgba( 105 , 118 , 132 , 255);padding-bottom: 7px;";
+            csscode += QString::fromStdString(color(list[i].color));
+            QFont font = ui->tasks->font();
+            font.setItalic(true);
+            font.setPointSize(16);
+            ui->tasks->setFont(font);
+            ui->tasks->setStyleSheet(csscode);
             break;
         }
     }

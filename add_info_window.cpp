@@ -12,6 +12,8 @@ add_info_window::add_info_window(task_linklist& new_list ,account & new_account,
     , type(type_name)
 {
     ui->setupUi(this);
+    this->setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
+
 }
 
 add_info_window::~add_info_window()
