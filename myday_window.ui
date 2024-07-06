@@ -72,6 +72,9 @@ font: 900 italic 20pt &quot;Segoe UI&quot;;</string>
      <height>111</height>
     </rect>
    </property>
+   <property name="cursor">
+    <cursorShape>PointingHandCursor</cursorShape>
+   </property>
    <property name="styleSheet">
     <string notr="true">border-image: url(:/new/prefix2/todo list png/done.png);</string>
    </property>
@@ -87,6 +90,9 @@ font: 900 italic 20pt &quot;Segoe UI&quot;;</string>
      <width>71</width>
      <height>81</height>
     </rect>
+   </property>
+   <property name="cursor">
+    <cursorShape>CrossCursor</cursorShape>
    </property>
    <property name="styleSheet">
     <string notr="true">border-image: url(:/new/prefix2/todo list png/exit.png);</string>
